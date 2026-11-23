@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Astronomical Data & Checkpoints (Keep off GitHub!)
+data/
+*.fits
+*.fits.gz
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.ckpt
+logs/
+wandb/
+.DS_Store

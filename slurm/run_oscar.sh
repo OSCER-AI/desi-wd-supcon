@@ -1,12 +1,15 @@
 #!/bin/bash
-#SBATCH -J desi_wd_supcon
-#SBATCH -p gpu
-#SBATCH --gres=gpu:1
-#SBATCH --cpus-per-task=4
-#SBATCH --mem=32G
-#SBATCH -t 06:00:00
-#SBATCH -o logs/%x_%j.out
 
+#SBATCH --partition=gpu
+#SBATCH --container=el9hw
+#SBATCH --gres=gpu:1
+#SBATCH --ntasks=4
+#SBATCH --mem=132G
+#SBATCH --time=6:00:00
+#SBATCH --output=vscode_%J_stdout.txt
+#SBATCH --error=vscode_%J_stderr.txt
+
+# Load modules and activate environment
 module load python/3.10 cuda/12.1
 source .venv/bin/activate
 

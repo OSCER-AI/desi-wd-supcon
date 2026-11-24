@@ -14,13 +14,15 @@ This repository addresses those bottlenecks without synthetic model grids or nai
 
 ## Repository Structure
 
-* `src/augmentations.py` — Physics-safe DESI spectral augmentations & cross-telescope simulation.
-* `src/models.py` — Multi-scale 1D dual-branch encoder, Masked Spectral Modeling decoder, and multi-modal Gaia+spectrum regression head.
-* `src/losses.py` — Hard-negative SupCon loss and masked Gaussian NLL loss.
-* `src/ema.py` — EMA weight averaging wrapper.
-* `scripts/train_supcon.py` — End-to-end training and cosine $k$-NN Macro-F1 evaluation.
-* `scripts/baseline_rocket.py` — Fast `MiniRocket` + Ridge non-deep-learning sanity baseline.
-* `slurm/run_oscar.sh` — SLURM batch script for Oscar GPU nodes.
+* `src/DESISpectralAugmentor.py` — Physics-Safe On-the-Fly Augmentation (Step 2-A & 2-C)
+* `src/HardNegativeSupConLoss.py` — Hard-Negative SupCon + Decoupled Fine-Tuning (Step 2-A)
+* `src/MaskedSpectralPretrainer.py` — Self-Supervised Pretraining: Masked Spectral Modeling (Step 2-A)
+* `src/ModelEMA.py` — Exponential Moving Average (EMA) Weight Averaging (Step 2-B)
+* `src/MultiScale1DBlock.py` — Continuum-Normalized Dual-Branch + Multi-Scale 1D Backbone (Step 2-A & 2-B)
+* `src/MultiModalParameterHead.py` — Multi-Modal Physical Parameter Head + Gaussian NLL (Step 2-C)
+* `src/run_minirocket_baseline.py` —  Fast Non-Deep-Learning Baseline: MiniRocket + Ridge/XGBoost (Step 2-B & 3)
+* `src/train_pipeline.py` —  full pipeline usgae example 
+* `slurm/run_oscar.sh` — SLURM batch script example for Oscar GPU nodes.
 
 ## Quickstart
 

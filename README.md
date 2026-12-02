@@ -1,6 +1,10 @@
 # DESI White Dwarf Spectral Classification & Parameter Estimation
 
-A Supervised Contrastive Learning (**SupCon**) and Self-Supervised Pretraining pipeline for classifying ~47,000 1D white dwarf spectra from the **Dark Energy Spectroscopic Instrument (DESI)** across spectral subtypes (`DA`, `DB`, `DC`, `DO`, `DQ`, `DZ`, `DAH`, `Other`), with downstream support for physical parameter estimation ($T_{\text{eff}}$, $\log g$, mass) and cross-telescope generalization.
+Note: This repository contains high-level Python and PyTorch reference snippets created to accompany our technical recommendations report. These modules are illustrative templates designed to show how each architectural concept can be structured—they are not a standalone, end-to-end executable pipeline and will need to be adapted to your data loaders and existing codebase.
+
+### Overview
+
+A collection of modular PyTorch components for A Supervised Contrastive Learning (**SupCon**) and Self-Supervised Pretraining pipeline for classifying ~47,000 1D white dwarf spectra from the **Dark Energy Spectroscopic Instrument (DESI)** across spectral subtypes (`DA`, `DB`, `DC`, `DO`, `DQ`, `DZ`, `DAH`, `Other`), with downstream support for physical parameter estimation ($T_{\text{eff}}$, $\log g$, mass) and cross-telescope generalization.
 
 ## Motivation & Key Architecture Decisions
 
@@ -24,30 +28,7 @@ This repository addresses those bottlenecks without synthetic model grids or nai
 * `src/train_pipeline.py` —  full pipeline usgae example 
 * `slurm/run_oscar.sh` — SLURM batch script example for Oscar GPU nodes.
 
-## Quickstart
 
-### 1. Environment Setup
-```bash
-git clone https://github.com<your-username>/desi-wd-supcon.git
-cd desi-wd-supcon
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-### 2. Run Baseline Stabilization & SupCon Training
-```bash
-python scripts/train_supcon.py \
-  --data_path /path/to/desi_wd_47k.h5 \
-  --epochs 25 \
-  --freeze_epoch 12 \
-  --ema_start 8
-```
-
-### 3. Submit to Oscar GPU Cluster
-```bash
-mkdir -p logs
-sbatch slurm/run_oscar.sh
 ```
 
 ## Evaluation Protocol

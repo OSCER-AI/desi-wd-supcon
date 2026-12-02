@@ -29,8 +29,6 @@ This repository addresses those bottlenecks without synthetic model grids or nai
 * `slurm/run_oscar.sh` — SLURM batch script example for Oscar GPU nodes.
 
 
-```
-
 ## Evaluation Protocol
 Models are evaluated via distance-weighted cosine **$k$-NN ($k=15$)** on frozen L2-normalized embeddings across 5 random seeds, tracking overall **Macro-F1** alongside per-class F1 on minority bottlenecks (`DAH` and `DQ`).
 
